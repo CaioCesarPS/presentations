@@ -21,6 +21,11 @@
       rel="stylesheet"
     />
 
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/all.min.js"
+      crossorigin="anonymous"
+      defer
+    ></script>
     <style>
       /* ─── Reset & Base ─────────────────────────────────────────── */
       *,
@@ -484,7 +489,16 @@
       }
 
       .problem-card .icon {
-        font-size: 18px;
+        width: 20px;
+        height: 20px;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+      }
+      .problem-card .icon svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
       }
       .problem-card h4 {
         font-size: 13.5px;
@@ -905,7 +919,7 @@
             </p>
             <div class="problem-grid">
               <div class="problem-card">
-                <div class="icon">🌫️</div>
+                <div class="icon"><i class="fa-solid fa-cloud"></i></div>
                 <h4>Ambiguidade de Requisitos</h4>
                 <p>
                   Decisões de design tomadas no meio da implementação geram
@@ -913,7 +927,7 @@
                 </p>
               </div>
               <div class="problem-card">
-                <div class="icon">🔄</div>
+                <div class="icon"><i class="fa-solid fa-arrows-rotate"></i></div>
                 <h4>Scope Creep Silencioso</h4>
                 <p>
                   Sem uma especificação imutável como referência, o escopo
@@ -921,7 +935,7 @@
                 </p>
               </div>
               <div class="problem-card">
-                <div class="icon">🧩</div>
+                <div class="icon"><i class="fa-solid fa-puzzle-piece"></i></div>
                 <h4>Falta de Rastreabilidade</h4>
                 <p>
                   Impossível saber qual tarefa implementa qual user story ou
@@ -929,7 +943,7 @@
                 </p>
               </div>
               <div class="problem-card">
-                <div class="icon">⛔</div>
+                <div class="icon"><i class="fa-solid fa-ban"></i></div>
                 <h4>Violações Arquiteturais</h4>
                 <p>
                   Sem princípios definidos antes do código, padrões errados se
@@ -937,7 +951,7 @@
                 </p>
               </div>
               <div class="problem-card">
-                <div class="icon">🐢</div>
+                <div class="icon"><i class="fa-solid fa-clock"></i></div>
                 <h4>Estimativas Imprecisas</h4>
                 <p>
                   Sem tarefas geradas de contratos reais, estimativas são
@@ -945,7 +959,7 @@
                 </p>
               </div>
               <div class="problem-card">
-                <div class="icon">📉</div>
+                <div class="icon"><i class="fa-solid fa-eye-slash"></i></div>
                 <h4>Revisões sem Contexto</h4>
                 <p>
                   Revisores sem acesso à especificação aprovam código correto
