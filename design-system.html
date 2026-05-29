@@ -1,0 +1,1726 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design System — Presentations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/js/all.min.js"
+      crossorigin="anonymous"
+      defer
+    ></script>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      /* ── Tokens ── */
+      :root {
+        /* Shared palette */
+        --purple:       #6c5ce7;
+        --purple-light: #a29bfe;
+        --blue:         #0984e3;
+        --yellow:       #fdcb6e;
+        --orange:       #e17055;
+        --teal:         #00b894;
+        --teal-bright:  #00cec9;
+        --coral:        #fd79a8;
+        --red:          #d63031;
+
+        /* White-mode surface */
+        --wm-bg:          #ffffff;
+        --wm-bg-panel:    #f8f9fa;
+        --wm-bg-surface:  #f1f3f5;
+        --wm-bg-elevated: #e9ecef;
+        --wm-text-1:      #111827;
+        --wm-text-2:      #374151;
+        --wm-text-3:      #6b7280;
+        --wm-text-4:      #9ca3af;
+        --wm-border-sub:  rgba(0,0,0,0.06);
+        --wm-border-std:  rgba(0,0,0,0.10);
+        --wm-border-sol:  #e5e7eb;
+        --wm-accent:      #6c5ce7;
+
+        /* Dark-mode surface */
+        --dm-bg:          #08090a;
+        --dm-bg-panel:    #0f1011;
+        --dm-bg-surface:  #191a1b;
+        --dm-bg-elevated: #28282c;
+        --dm-text-1:      #f7f8f8;
+        --dm-text-2:      #d0d6e0;
+        --dm-text-3:      #8a8f98;
+        --dm-text-4:      #62666d;
+        --dm-border-sub:  rgba(255,255,255,0.05);
+        --dm-border-std:  rgba(255,255,255,0.08);
+        --dm-border-sol:  #23252a;
+        --dm-accent:      #7170ff;
+        --dm-brand:       #5e6ad2;
+
+        /* DS page chrome */
+        --pg-bg:    #f5f6f8;
+        --pg-surf:  #ffffff;
+        --pg-bord:  #e2e5ea;
+        --pg-text:  #1a1a2e;
+        --pg-muted: #636e72;
+        --pg-acc:   var(--purple);
+      }
+
+      html, body {
+        background: var(--pg-bg);
+        color: var(--pg-text);
+        font-family: 'Inter', -apple-system, system-ui, sans-serif;
+        font-feature-settings: 'cv01','ss03';
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.6;
+      }
+
+      /* ── Layout ── */
+      .ds-layout {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        min-height: 100vh;
+      }
+
+      /* ── Sidebar ── */
+      .ds-nav {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        background: var(--pg-surf);
+        border-right: 1px solid var(--pg-bord);
+        padding: 32px 0 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .ds-nav-logo {
+        padding: 0 20px 24px;
+        border-bottom: 1px solid var(--pg-bord);
+        margin-bottom: 16px;
+      }
+
+      .ds-nav-logo .logo-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--pg-text);
+        letter-spacing: -0.3px;
+      }
+
+      .ds-nav-logo .logo-sub {
+        font-size: 11px;
+        color: var(--pg-muted);
+        font-family: 'JetBrains Mono', monospace;
+        margin-top: 2px;
+      }
+
+      .ds-nav-section {
+        padding: 6px 20px 2px;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--pg-muted);
+        margin-top: 12px;
+      }
+
+      .ds-nav a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 20px;
+        font-size: 13px;
+        color: var(--pg-muted);
+        text-decoration: none;
+        border-radius: 0;
+        transition: color 0.15s, background 0.15s;
+      }
+
+      .ds-nav a:hover {
+        color: var(--pg-text);
+        background: rgba(108,92,231,0.05);
+      }
+
+      .ds-nav a.active {
+        color: var(--pg-acc);
+        font-weight: 600;
+        background: rgba(108,92,231,0.07);
+        border-right: 2px solid var(--pg-acc);
+      }
+
+      .ds-nav a i { width: 14px; text-align: center; font-size: 12px; }
+
+      /* ── Main content ── */
+      .ds-main {
+        padding: 48px 56px 80px;
+        max-width: 1000px;
+      }
+
+      /* ── Section ── */
+      .ds-section {
+        margin-bottom: 72px;
+        scroll-margin-top: 32px;
+      }
+
+      .ds-section-header {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 28px;
+        padding-bottom: 12px;
+        border-bottom: 1.5px solid var(--pg-bord);
+      }
+
+      .ds-section-header h2 {
+        font-size: 22px;
+        font-weight: 760;
+        letter-spacing: -0.5px;
+        color: var(--pg-text);
+      }
+
+      .ds-section-header .ds-badge {
+        font-size: 11px;
+        font-weight: 600;
+        font-family: 'JetBrains Mono', monospace;
+        color: var(--purple);
+        background: rgba(108,92,231,0.1);
+        border-radius: 5px;
+        padding: 2px 8px;
+      }
+
+      .ds-subsection {
+        margin-bottom: 40px;
+      }
+
+      .ds-subsection-title {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--pg-muted);
+        margin-bottom: 14px;
+      }
+
+      /* ── Preview box ── */
+      .ds-preview {
+        border: 1px solid var(--pg-bord);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .ds-preview-body {
+        padding: 28px;
+        background: var(--pg-surf);
+      }
+
+      .ds-preview-body.dark {
+        background: var(--dm-bg);
+      }
+
+      .ds-preview-body.tiled {
+        background-image: repeating-linear-gradient(
+          45deg,
+          #f0f0f0 0,
+          #f0f0f0 1px,
+          transparent 0,
+          transparent 50%
+        );
+        background-size: 8px 8px;
+        background-color: #f8f9fa;
+      }
+
+      .ds-code {
+        padding: 14px 20px;
+        background: #1e2030;
+        border-top: 1px solid #2d3050;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11.5px;
+        line-height: 1.7;
+        color: #c0caf5;
+        overflow-x: auto;
+      }
+
+      .ds-code .kw  { color: #bb9af7; }
+      .ds-code .str { color: #9ece6a; }
+      .ds-code .num { color: #ff9e64; }
+      .ds-code .cmt { color: #565f89; font-style: italic; }
+      .ds-code .prop{ color: #7dcfff; }
+
+      /* ── Swatches ── */
+      .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 12px;
+      }
+
+      .swatch {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--pg-bord);
+      }
+
+      .swatch-color {
+        height: 52px;
+      }
+
+      .swatch-info {
+        padding: 8px 10px;
+        background: var(--pg-surf);
+      }
+
+      .swatch-name {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--pg-text);
+        margin-bottom: 2px;
+      }
+
+      .swatch-value {
+        font-size: 10.5px;
+        color: var(--pg-muted);
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      .swatch-var {
+        font-size: 9.5px;
+        color: var(--purple);
+        font-family: 'JetBrains Mono', monospace;
+        margin-top: 2px;
+        opacity: 0.85;
+      }
+
+      /* ── Surface demo ── */
+      .surface-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .surface-demo {
+        flex: 1;
+        min-width: 110px;
+        border-radius: 10px;
+        height: 56px;
+        border: 1px solid var(--pg-bord);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+      }
+
+      .surface-demo span {
+        font-size: 10px;
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      /* ── Type scale ── */
+      .type-row {
+        display: flex;
+        align-items: baseline;
+        gap: 20px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--pg-bord);
+      }
+
+      .type-meta {
+        width: 180px;
+        flex-shrink: 0;
+      }
+
+      .type-meta .tm-class {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--purple);
+        font-family: 'JetBrains Mono', monospace;
+      }
+
+      .type-meta .tm-spec {
+        font-size: 10.5px;
+        color: var(--pg-muted);
+        font-family: 'JetBrains Mono', monospace;
+        line-height: 1.8;
+        margin-top: 2px;
+      }
+
+      .type-sample { flex: 1; }
+
+      /* ── Component demos ── */
+
+      /* Eyebrow */
+      .demo-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--purple);
+      }
+      .demo-eyebrow-dot {
+        width: 5px; height: 5px;
+        border-radius: 50%;
+        background: var(--purple);
+      }
+
+      /* Stat card */
+      .demo-stat-row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .demo-stat {
+        flex: 1; min-width: 90px;
+        background: #f8f9fa;
+        border: 1.5px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .demo-stat .s-icon { font-size: 15px; color: var(--purple); margin-bottom: 3px; }
+      .demo-stat .s-val  { font-size: 20px; font-weight: 720; letter-spacing: -0.5px; color: #111827; font-family: 'JetBrains Mono', monospace; line-height: 1; }
+      .demo-stat .s-lbl  { font-size: 11px; color: #6b7280; }
+
+      /* Concept card */
+      .demo-concept-grid {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 14px;
+      }
+      .demo-concept {
+        background: #ffffff;
+        border: 1.5px solid var(--purple);
+        border-radius: 12px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .demo-concept[data-c="blue"]   { border-color: var(--blue); }
+      .demo-concept[data-c="teal"]   { border-color: var(--teal); }
+      .demo-concept[data-c="orange"] { border-color: var(--orange); }
+      .demo-concept .dc-icon { font-size: 18px; color: var(--purple); }
+      .demo-concept[data-c="blue"]   .dc-icon { color: var(--blue); }
+      .demo-concept[data-c="teal"]   .dc-icon { color: var(--teal); }
+      .demo-concept h4 { font-size: 13.5px; font-weight: 650; color: #111827; }
+      .demo-concept p  { font-size: 12px; color: #6b7280; line-height: 1.55; }
+
+      /* Step list */
+      .demo-step-list { display: flex; flex-direction: column; gap: 0; }
+      .demo-step {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 10px 0;
+        position: relative;
+      }
+      .demo-step:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        left: 14px; top: 38px; bottom: 0;
+        width: 1.5px;
+        background: #e5e7eb;
+      }
+      .demo-step-num {
+        width: 28px; height: 28px;
+        border-radius: 50%;
+        background: var(--purple);
+        color: #fff;
+        font-size: 12px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+        font-family: 'JetBrains Mono', monospace;
+        z-index: 1;
+      }
+      .demo-step-num[data-c="blue"]   { background: var(--blue); }
+      .demo-step-num[data-c="teal"]   { background: var(--teal); }
+      .demo-step-num[data-c="orange"] { background: var(--orange); }
+      .demo-step-title { font-size: 13.5px; font-weight: 650; color: #111827; }
+      .demo-step-desc  { font-size: 12px; color: #6b7280; margin-top: 2px; }
+
+      /* Artifact item */
+      .demo-artifact-list { display: flex; flex-direction: column; gap: 7px; }
+      .demo-artifact {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 13px;
+        background: #f8f9fa;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+      }
+      .demo-artifact-icon { font-size: 15px; color: var(--purple); width: 20px; text-align: center; }
+      .demo-artifact-name { font-size: 12.5px; font-weight: 600; color: #111827; }
+      .demo-artifact-desc { font-size: 11.5px; color: #6b7280; margin-left: auto; }
+
+      /* Horizontal flow */
+      .demo-hflow {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .demo-hflow-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        min-width: 90px;
+        flex: 1;
+      }
+      .demo-hflow-box {
+        width: 100%;
+        padding: 9px 8px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 11.5px;
+        font-weight: 600;
+        font-family: 'JetBrains Mono', monospace;
+        line-height: 1.35;
+      }
+      .demo-hflow-label { font-size: 10px; color: #9ca3af; text-align: center; }
+      .demo-hflow-arrow { font-size: 16px; color: #e5e7eb; flex-shrink: 0; padding: 0 4px; }
+
+      /* Prompt block */
+      .demo-prompt {
+        background: #f8f9fa;
+        border: 1.5px solid #e5e7eb;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .demo-prompt-bar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 14px;
+        height: 34px;
+        background: #f1f3f5;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .demo-ptl { width: 11px; height: 11px; border-radius: 50%; }
+      .demo-prompt-title { font-size: 11.5px; color: #9ca3af; font-family: 'JetBrains Mono', monospace; margin: auto; }
+      .demo-prompt-body { padding: 14px 18px; font-family: 'JetBrains Mono', monospace; font-size: 12px; line-height: 1.9; }
+      .p-role    { color: var(--purple); font-weight: 600; }
+      .p-val     { color: #374151; }
+      .p-hl      { color: var(--blue); }
+      .p-comment { color: #9ca3af; font-style: italic; }
+
+      /* Toast */
+      .demo-toast {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px 14px;
+        border-radius: 9px;
+        font-size: 13px;
+        font-weight: 500;
+        border: 1px solid;
+      }
+      .demo-toast.success { background: rgba(0,184,148,0.08); border-color: rgba(0,184,148,0.25); color: #00b894; }
+      .demo-toast.warn    { background: rgba(253,203,110,0.1); border-color: rgba(253,203,110,0.35); color: #b58c1e; }
+      .demo-toast.info    { background: rgba(9,132,227,0.08);  border-color: rgba(9,132,227,0.25);  color: var(--blue); }
+
+      /* Progress dot */
+      .demo-progress { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+      .demo-pdot {
+        width: 6px; height: 6px;
+        border-radius: 50%;
+        background: rgba(0,0,0,0.14);
+      }
+      .demo-pdot.active { background: var(--purple); transform: scale(1.5); box-shadow: 0 0 8px rgba(108,92,231,0.45); }
+
+      /* Nav btn */
+      .demo-navbtn {
+        width: 34px; height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgba(0,0,0,0.10);
+        background: rgba(0,0,0,0.03);
+        color: #6b7280;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+
+      /* Dark mode demo components */
+      .dm-artifact {
+        display: flex; align-items: center; gap: 10px;
+        padding: 9px 13px;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.05);
+        border-radius: 6px;
+      }
+      .dm-artifact-name { font-size: 12px; font-weight: 510; color: #f7f8f8; font-family: 'JetBrains Mono', monospace; }
+      .dm-artifact-desc { font-size: 11px; color: #8a8f98; margin-left: auto; }
+
+      /* Decorative shape demos */
+      .deco-demo-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+
+      /* Slide bg demos */
+      .slide-bg-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+      .slide-bg-card {
+        border-radius: 10px;
+        height: 80px;
+        border: 1px solid var(--pg-bord);
+        display: flex;
+        align-items: flex-end;
+        padding: 8px 10px;
+        position: relative;
+        overflow: hidden;
+      }
+      .slide-bg-card span {
+        font-size: 11px;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 600;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* Misc helpers */
+      .gap-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      .tag {
+        display: inline-flex; align-items: center; gap: 5px;
+        font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+        border-radius: 6px; padding: 3px 9px;
+      }
+
+      /* Anim preview */
+      .anim-demo {
+        display: flex;
+        gap: 12px;
+        align-items: flex-end;
+      }
+      .anim-item {
+        background: rgba(108,92,231,0.08);
+        border: 1.5px solid rgba(108,92,231,0.2);
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 12px;
+        color: var(--purple);
+        font-family: 'JetBrains Mono', monospace;
+        animation: dsStaggerIn 0.5s cubic-bezier(0.22,1,0.36,1) both;
+      }
+      .anim-item:nth-child(1) { animation-delay: 0.0s; }
+      .anim-item:nth-child(2) { animation-delay: 0.08s; }
+      .anim-item:nth-child(3) { animation-delay: 0.16s; }
+      .anim-item:nth-child(4) { animation-delay: 0.24s; }
+      .anim-item:nth-child(5) { animation-delay: 0.32s; }
+      .anim-item:nth-child(6) { animation-delay: 0.40s; }
+      .anim-item:nth-child(7) { animation-delay: 0.48s; }
+      @keyframes dsStaggerIn {
+        from { opacity: 0; transform: translateY(18px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Template card */
+      .tmpl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+      .tmpl-card {
+        border: 1.5px solid var(--pg-bord);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .tmpl-header {
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .tmpl-header .tmpl-name { font-size: 14px; font-weight: 700; }
+      .tmpl-header .tmpl-badge {
+        font-size: 10px; font-weight: 600;
+        font-family: 'JetBrains Mono', monospace;
+        padding: 3px 8px;
+        border-radius: 5px;
+      }
+      .tmpl-preview {
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .tmpl-preview span { font-size: 28px; font-weight: 800; letter-spacing: -1px; opacity: 0.15; }
+      .tmpl-footer {
+        padding: 10px 18px;
+        border-top: 1px solid var(--pg-bord);
+        background: var(--pg-bg);
+        font-size: 11.5px;
+        color: var(--pg-muted);
+      }
+
+      /* ── Page header ── */
+      .ds-page-header {
+        margin-bottom: 52px;
+      }
+      .ds-page-header .ds-eyebrow {
+        display: inline-flex; align-items: center; gap: 7px;
+        font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+        color: var(--purple);
+        background: rgba(108,92,231,0.08);
+        border: 1px solid rgba(108,92,231,0.18);
+        border-radius: 100px;
+        padding: 5px 14px;
+        margin-bottom: 20px;
+      }
+      .ds-page-header .ds-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--purple); }
+      .ds-page-header h1 { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; color: var(--pg-text); margin-bottom: 10px; }
+      .ds-page-header h1 span { color: var(--purple); }
+      .ds-page-header p { font-size: 15px; color: var(--pg-muted); max-width: 500px; line-height: 1.6; }
+
+      /* Version badge */
+      .ds-version {
+        display: inline-flex; align-items: center; gap: 6px;
+        font-size: 10.5px; font-family: 'JetBrains Mono', monospace;
+        color: var(--pg-muted);
+        background: var(--pg-bg);
+        border: 1px solid var(--pg-bord);
+        border-radius: 6px;
+        padding: 3px 10px;
+        margin-top: 14px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="ds-layout">
+
+      <!-- ── Sidebar ── -->
+      <nav class="ds-nav">
+        <div class="ds-nav-logo">
+          <div class="logo-title">Design System</div>
+          <div class="logo-sub">presentations/</div>
+        </div>
+
+        <span class="ds-nav-section">Fundação</span>
+        <a href="#colors"     class="active"><i class="fa-solid fa-palette"></i> Cores</a>
+        <a href="#surfaces">  <i class="fa-solid fa-layer-group"></i> Superfícies</a>
+        <a href="#typography"><i class="fa-solid fa-font"></i> Tipografia</a>
+
+        <span class="ds-nav-section">Animação</span>
+        <a href="#motion">    <i class="fa-solid fa-wand-magic-sparkles"></i> Motion</a>
+
+        <span class="ds-nav-section">Componentes</span>
+        <a href="#labels">    <i class="fa-solid fa-tag"></i> Labels & Tags</a>
+        <a href="#stat-cards"><i class="fa-solid fa-chart-bar"></i> Stat Cards</a>
+        <a href="#concept">   <i class="fa-solid fa-grid-2"></i> Concept Grid</a>
+        <a href="#steplist">  <i class="fa-solid fa-list-ol"></i> Step List</a>
+        <a href="#artifacts"> <i class="fa-solid fa-file-lines"></i> Artifact List</a>
+        <a href="#hflow">     <i class="fa-solid fa-arrow-right-arrow-left"></i> Horizontal Flow</a>
+        <a href="#prompts">   <i class="fa-solid fa-code"></i> Prompt Block</a>
+        <a href="#toasts">    <i class="fa-solid fa-bell"></i> Toasts</a>
+        <a href="#nav">       <i class="fa-solid fa-compass"></i> Navigation</a>
+
+        <span class="ds-nav-section">Slides</span>
+        <a href="#deco">      <i class="fa-solid fa-shapes"></i> Decorativos</a>
+        <a href="#backgrounds"><i class="fa-solid fa-image"></i> Backgrounds</a>
+        <a href="#layout">    <i class="fa-solid fa-table-columns"></i> Layout</a>
+        <a href="#templates"> <i class="fa-solid fa-copy"></i> Templates</a>
+      </nav>
+
+      <!-- ── Main ── -->
+      <main class="ds-main">
+
+        <div class="ds-page-header">
+          <div class="ds-eyebrow">
+            <span class="ds-eyebrow-dot"></span>
+            Sistema de Design
+          </div>
+          <h1>Presentations <span>DS</span></h1>
+          <p>Tokens de cor, tipografia, componentes e padrões de animação compartilhados entre todas as apresentações.</p>
+          <div class="ds-version">
+            <i class="fa-solid fa-code-branch"></i>
+            v1.0 · 2026 · Inter + JetBrains Mono
+          </div>
+        </div>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             CORES
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="colors">
+          <div class="ds-section-header">
+            <h2>Cores</h2>
+            <span class="ds-badge">palette</span>
+          </div>
+
+          <div class="ds-subsection">
+            <div class="ds-subsection-title">Paleta Compartilhada — usada em ambos os modos</div>
+            <div class="swatch-grid">
+              <div class="swatch">
+                <div class="swatch-color" style="background:#6c5ce7"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Purple</div>
+                  <div class="swatch-value">#6c5ce7</div>
+                  <div class="swatch-var">--purple</div>
+                </div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#a29bfe"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Purple Light</div>
+                  <div class="swatch-value">#a29bfe</div>
+                  <div class="swatch-var">--purple-light</div>
+                </div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#0984e3"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Blue</div>
+                  <div class="swatch-value">#0984e3</div>
+                  <div class="swatch-var">--blue</div>
+                </div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#00b894"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Teal</div>
+                  <div class="swatch-value">#00b894</div>
+                  <div class="swatch-var">--teal</div>
+                </div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#00cec9"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Teal Bright</div>
+                  <div class="swatch-value">#00cec9</div>
+                  <div class="swatch-var">--teal-bright</div>
+                </div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#e17055"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Orange</div>
+                  <div class="swatch-value">#e17055</div>
+                  <div class="swatch-var">--orange</div>
+                </div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#fd79a8"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Coral</div>
+                  <div class="swatch-value">#fd79a8</div>
+                  <div class="swatch-var">--coral</div>
+                </div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#fdcb6e"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Yellow</div>
+                  <div class="swatch-value">#fdcb6e</div>
+                  <div class="swatch-var">--yellow</div>
+                </div>
+              </div>
+              <div class="swatch">
+                <div class="swatch-color" style="background:#d63031"></div>
+                <div class="swatch-info">
+                  <div class="swatch-name">Red</div>
+                  <div class="swatch-value">#d63031</div>
+                  <div class="swatch-var">--red</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             SUPERFÍCIES
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="surfaces">
+          <div class="ds-section-header">
+            <h2>Superfícies</h2>
+            <span class="ds-badge">tokens</span>
+          </div>
+
+          <div class="ds-subsection">
+            <div class="ds-subsection-title">White Mode — harness-engineer e futuras</div>
+            <div class="surface-row">
+              <div class="surface-demo" style="background:#ffffff; border:1px solid #e2e5ea;">
+                <span style="color:#111827; font-size:10px; font-family:'JetBrains Mono',monospace;">--wm-bg</span>
+                <span style="color:#6b7280; font-size:9px; font-family:'JetBrains Mono',monospace;">#ffffff</span>
+              </div>
+              <div class="surface-demo" style="background:#f8f9fa; border:1px solid #e2e5ea;">
+                <span style="color:#111827; font-size:10px; font-family:'JetBrains Mono',monospace;">--wm-bg-panel</span>
+                <span style="color:#6b7280; font-size:9px; font-family:'JetBrains Mono',monospace;">#f8f9fa</span>
+              </div>
+              <div class="surface-demo" style="background:#f1f3f5; border:1px solid #e2e5ea;">
+                <span style="color:#111827; font-size:10px; font-family:'JetBrains Mono',monospace;">--wm-bg-surface</span>
+                <span style="color:#6b7280; font-size:9px; font-family:'JetBrains Mono',monospace;">#f1f3f5</span>
+              </div>
+              <div class="surface-demo" style="background:#e9ecef; border:1px solid #e2e5ea;">
+                <span style="color:#111827; font-size:10px; font-family:'JetBrains Mono',monospace;">--wm-bg-elevated</span>
+                <span style="color:#6b7280; font-size:9px; font-family:'JetBrains Mono',monospace;">#e9ecef</span>
+              </div>
+            </div>
+            <div class="surface-row" style="margin-top:10px;">
+              <div class="surface-demo" style="background:#111827;">
+                <span style="color:#f7f8f8; font-size:10px; font-family:'JetBrains Mono',monospace;">--wm-text-1</span>
+                <span style="color:#9ca3af; font-size:9px; font-family:'JetBrains Mono',monospace;">#111827</span>
+              </div>
+              <div class="surface-demo" style="background:#374151;">
+                <span style="color:#f7f8f8; font-size:10px; font-family:'JetBrains Mono',monospace;">--wm-text-2</span>
+                <span style="color:#9ca3af; font-size:9px; font-family:'JetBrains Mono',monospace;">#374151</span>
+              </div>
+              <div class="surface-demo" style="background:#6b7280;">
+                <span style="color:#f7f8f8; font-size:10px; font-family:'JetBrains Mono',monospace;">--wm-text-3</span>
+                <span style="color:#e5e7eb; font-size:9px; font-family:'JetBrains Mono',monospace;">#6b7280</span>
+              </div>
+              <div class="surface-demo" style="background:#9ca3af;">
+                <span style="color:#374151; font-size:10px; font-family:'JetBrains Mono',monospace;">--wm-text-4</span>
+                <span style="color:#374151; font-size:9px; font-family:'JetBrains Mono',monospace;">#9ca3af</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-subsection">
+            <div class="ds-subsection-title">Dark Mode — speckit-development e futuras</div>
+            <div class="surface-row">
+              <div class="surface-demo" style="background:#08090a; border:1px solid #23252a;">
+                <span style="color:#f7f8f8; font-size:10px; font-family:'JetBrains Mono',monospace;">--dm-bg</span>
+                <span style="color:#62666d; font-size:9px; font-family:'JetBrains Mono',monospace;">#08090a</span>
+              </div>
+              <div class="surface-demo" style="background:#0f1011; border:1px solid #23252a;">
+                <span style="color:#f7f8f8; font-size:10px; font-family:'JetBrains Mono',monospace;">--dm-bg-panel</span>
+                <span style="color:#62666d; font-size:9px; font-family:'JetBrains Mono',monospace;">#0f1011</span>
+              </div>
+              <div class="surface-demo" style="background:#191a1b; border:1px solid #23252a;">
+                <span style="color:#f7f8f8; font-size:10px; font-family:'JetBrains Mono',monospace;">--dm-bg-surface</span>
+                <span style="color:#62666d; font-size:9px; font-family:'JetBrains Mono',monospace;">#191a1b</span>
+              </div>
+              <div class="surface-demo" style="background:#28282c; border:1px solid #23252a;">
+                <span style="color:#f7f8f8; font-size:10px; font-family:'JetBrains Mono',monospace;">--dm-bg-elevated</span>
+                <span style="color:#62666d; font-size:9px; font-family:'JetBrains Mono',monospace;">#28282c</span>
+              </div>
+            </div>
+            <div class="surface-row" style="margin-top:10px;">
+              <div class="surface-demo" style="background:#f7f8f8;">
+                <span style="color:#111827; font-size:10px; font-family:'JetBrains Mono',monospace;">--dm-text-1</span>
+                <span style="color:#6b7280; font-size:9px; font-family:'JetBrains Mono',monospace;">#f7f8f8</span>
+              </div>
+              <div class="surface-demo" style="background:#d0d6e0;">
+                <span style="color:#111827; font-size:10px; font-family:'JetBrains Mono',monospace;">--dm-text-2</span>
+                <span style="color:#6b7280; font-size:9px; font-family:'JetBrains Mono',monospace;">#d0d6e0</span>
+              </div>
+              <div class="surface-demo" style="background:#8a8f98;">
+                <span style="color:#f7f8f8; font-size:10px; font-family:'JetBrains Mono',monospace;">--dm-text-3</span>
+                <span style="color:#e5e7eb; font-size:9px; font-family:'JetBrains Mono',monospace;">#8a8f98</span>
+              </div>
+              <div class="surface-demo" style="background:#62666d;">
+                <span style="color:#f7f8f8; font-size:10px; font-family:'JetBrains Mono',monospace;">--dm-text-4</span>
+                <span style="color:#d0d6e0; font-size:9px; font-family:'JetBrains Mono',monospace;">#62666d</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             TIPOGRAFIA
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="typography">
+          <div class="ds-section-header">
+            <h2>Tipografia</h2>
+            <span class="ds-badge">type scale</span>
+          </div>
+
+          <div class="ds-subsection">
+            <div class="ds-subsection-title">Famílias de Fonte</div>
+            <div class="gap-row">
+              <div style="background:var(--pg-surf); border:1px solid var(--pg-bord); border-radius:10px; padding:14px 18px; flex:1;">
+                <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--pg-muted); margin-bottom:8px;">Sans-serif</div>
+                <div style="font-size:20px; font-weight:600; letter-spacing:-0.3px;">Inter</div>
+                <div style="font-size:12px; color:var(--pg-muted); margin-top:4px; font-family:'JetBrains Mono',monospace;">Corpo, títulos, UI</div>
+                <div style="font-size:13px; margin-top:8px; color:var(--pg-muted);">font-feature-settings: 'cv01', 'ss03'</div>
+              </div>
+              <div style="background:var(--pg-surf); border:1px solid var(--pg-bord); border-radius:10px; padding:14px 18px; flex:1;">
+                <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--pg-muted); margin-bottom:8px;">Monospace</div>
+                <div style="font-size:20px; font-weight:500; font-family:'JetBrains Mono',monospace; letter-spacing:-0.3px;">JetBrains Mono</div>
+                <div style="font-size:12px; color:var(--pg-muted); margin-top:4px; font-family:'JetBrains Mono',monospace;">Código, stats, labels, eyebrows</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-subsection">
+            <div class="ds-subsection-title">Escala Tipográfica</div>
+            <div class="ds-preview">
+              <div class="ds-preview-body">
+
+                <div class="type-row">
+                  <div class="type-meta">
+                    <div class="tm-class">h1.display</div>
+                    <div class="tm-spec">clamp(36–64px)<br/>weight 780<br/>tracking -1.5px</div>
+                  </div>
+                  <div class="type-sample">
+                    <h1 style="font-size:clamp(36px,5vw,64px); font-weight:780; letter-spacing:-1.5px; line-height:1.03; color:#111827;">Apresentações</h1>
+                  </div>
+                </div>
+
+                <div class="type-row">
+                  <div class="type-meta">
+                    <div class="tm-class">h2.display</div>
+                    <div class="tm-spec">clamp(26–46px)<br/>weight 720<br/>tracking -1px</div>
+                  </div>
+                  <div class="type-sample">
+                    <h2 style="font-size:clamp(26px,3.5vw,46px); font-weight:720; letter-spacing:-1px; line-height:1.06; color:#111827;">Context Window</h2>
+                  </div>
+                </div>
+
+                <div class="type-row">
+                  <div class="type-meta">
+                    <div class="tm-class">h3.section-title</div>
+                    <div class="tm-spec">26px<br/>weight 700<br/>tracking -0.5px</div>
+                  </div>
+                  <div class="type-sample">
+                    <h3 style="font-size:26px; font-weight:700; letter-spacing:-0.5px; line-height:1.15; color:#111827;">Seção de Conteúdo</h3>
+                  </div>
+                </div>
+
+                <div class="type-row">
+                  <div class="type-meta">
+                    <div class="tm-class">.subtitle</div>
+                    <div class="tm-spec">16px · 400<br/>line-height 1.65<br/>color text-muted</div>
+                  </div>
+                  <div class="type-sample">
+                    <p style="font-size:16px; font-weight:400; line-height:1.65; color:#6b7280;">O modelo só enxerga o que está dentro da janela de contexto — tudo fora é invisível.</p>
+                  </div>
+                </div>
+
+                <div class="type-row">
+                  <div class="type-meta">
+                    <div class="tm-class">.body-text</div>
+                    <div class="tm-spec">14.5px · 400<br/>line-height 1.65<br/>color text-secondary</div>
+                  </div>
+                  <div class="type-sample">
+                    <p style="font-size:14.5px; font-weight:400; line-height:1.65; color:#374151;">Texto de suporte com informações complementares e detalhes técnicos do conteúdo.</p>
+                  </div>
+                </div>
+
+                <div class="type-row" style="border:none;">
+                  <div class="type-meta">
+                    <div class="tm-class">mono · code</div>
+                    <div class="tm-spec">12–13px<br/>JetBrains Mono<br/>weight 400–600</div>
+                  </div>
+                  <div class="type-sample">
+                    <code style="font-family:'JetBrains Mono',monospace; font-size:13px; color:#374151;">const ctx = window.context_window;</code>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             MOTION
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="motion">
+          <div class="ds-section-header">
+            <h2>Motion</h2>
+            <span class="ds-badge">animation</span>
+          </div>
+
+          <div class="ds-subsection">
+            <div class="ds-subsection-title">Slide Transition</div>
+            <div class="ds-preview">
+              <div class="ds-preview-body">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+                  <div style="background:#f8f9fa; border:1px solid #e5e7eb; border-radius:10px; padding:14px 16px;">
+                    <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#6b7280; margin-bottom:8px;">Enter (slide in)</div>
+                    <code style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#374151; display:block; line-height:1.9;">opacity: 0 → 1<br/>translateY: 60px → 0<br/>duration: 450ms<br/>easing: cubic-bezier(0.22,1,0.36,1)</code>
+                  </div>
+                  <div style="background:#f8f9fa; border:1px solid #e5e7eb; border-radius:10px; padding:14px 16px;">
+                    <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#6b7280; margin-bottom:8px;">Exit (slide out)</div>
+                    <code style="font-family:'JetBrains Mono',monospace; font-size:11px; color:#374151; display:block; line-height:1.9;">opacity: 1 → 0<br/>translateY: 0 → ±60px<br/>duration: 320ms<br/>easing: cubic-bezier(0.55,0,0.8,0.45)</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-subsection">
+            <div class="ds-subsection-title">Stagger — crianças de .stagger entram em cascata</div>
+            <div class="ds-preview">
+              <div class="ds-preview-body">
+                <div class="anim-demo" id="anim-demo">
+                  <div class="anim-item">child 1</div>
+                  <div class="anim-item">child 2</div>
+                  <div class="anim-item">child 3</div>
+                  <div class="anim-item">child 4</div>
+                  <div class="anim-item">child 5</div>
+                  <div class="anim-item">child 6</div>
+                  <div class="anim-item">child 7</div>
+                </div>
+                <button onclick="replayStagger()" style="margin-top:12px; font-size:12px; font-family:'JetBrains Mono',monospace; background:none; border:1px solid #e5e7eb; border-radius:6px; padding:4px 12px; cursor:pointer; color:var(--purple);">↺ Replay</button>
+              </div>
+              <div class="ds-code">
+                <span class="cmt">/* Delays por índice (nth-child) */</span><br/>
+                <span class="prop">:nth-child(1)</span> → <span class="num">0.05s</span> &nbsp;
+                <span class="prop">:nth-child(2)</span> → <span class="num">0.13s</span> &nbsp;
+                <span class="prop">:nth-child(3)</span> → <span class="num">0.21s</span><br/>
+                <span class="prop">:nth-child(4)</span> → <span class="num">0.29s</span> &nbsp;
+                <span class="prop">:nth-child(5)</span> → <span class="num">0.37s</span> &nbsp;
+                <span class="prop">:nth-child(6)</span> → <span class="num">0.44s</span><br/>
+                <span class="cmt">/* @keyframes staggerIn */</span><br/>
+                from { <span class="prop">opacity</span>: <span class="num">0</span>; <span class="prop">transform</span>: <span class="str">translateY(18px)</span> }<br/>
+                to   { <span class="prop">opacity</span>: <span class="num">1</span>; <span class="prop">transform</span>: <span class="str">translateY(0)</span> }
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             LABELS & TAGS
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="labels">
+          <div class="ds-section-header">
+            <h2>Labels & Tags</h2>
+            <span class="ds-badge">atoms</span>
+          </div>
+
+          <div class="ds-preview">
+            <div class="ds-preview-body">
+              <div style="display:flex; flex-direction:column; gap:20px;">
+
+                <div>
+                  <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#6b7280; margin-bottom:10px;">Eyebrow</div>
+                  <div class="demo-eyebrow">
+                    <span class="demo-eyebrow-dot"></span>
+                    Arquitetura
+                  </div>
+                </div>
+
+                <div>
+                  <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#6b7280; margin-bottom:10px;">Category Tags</div>
+                  <div class="gap-row">
+                    <span class="tag" style="color:#6c5ce7; background:rgba(108,92,231,0.1);">Metodologia</span>
+                    <span class="tag" style="color:#0984e3; background:rgba(9,132,227,0.1);">IA & LLMs</span>
+                    <span class="tag" style="color:#00b894; background:rgba(0,184,148,0.1);">DevOps</span>
+                    <span class="tag" style="color:#e17055; background:rgba(225,112,85,0.1);">Performance</span>
+                    <span class="tag" style="color:#fd79a8; background:rgba(253,121,168,0.1);">Design</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+            <div class="ds-code">
+              <span class="cmt">/* Eyebrow */</span><br/>
+              <span class="prop">.eyebrow</span> { <span class="prop">font-size</span>: <span class="num">11px</span>; <span class="prop">font-weight</span>: <span class="num">600</span>; <span class="prop">letter-spacing</span>: <span class="num">0.08em</span>; <span class="prop">color</span>: <span class="str">var(--accent)</span>; }<br/>
+              <span class="prop">.eyebrow-dot</span> { <span class="prop">width/height</span>: <span class="num">5px</span>; <span class="prop">border-radius</span>: <span class="num">50%</span>; <span class="prop">background</span>: <span class="str">var(--accent)</span>; }<br/><br/>
+              <span class="cmt">/* Tag */</span><br/>
+              <span class="prop">.tag</span> { <span class="prop">font-size</span>: <span class="num">11px</span>; <span class="prop">font-weight</span>: <span class="num">600</span>; <span class="prop">border-radius</span>: <span class="num">6px</span>; <span class="prop">padding</span>: <span class="num">3px 9px</span>; }
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             STAT CARDS
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="stat-cards">
+          <div class="ds-section-header">
+            <h2>Stat Cards</h2>
+            <span class="ds-badge">molecule</span>
+          </div>
+
+          <div class="ds-preview">
+            <div class="ds-preview-body">
+              <div class="demo-stat-row">
+                <div class="demo-stat">
+                  <div class="s-icon"><i class="fa-solid fa-brain"></i></div>
+                  <div class="s-val">1T+</div>
+                  <div class="s-lbl">Parâmetros</div>
+                </div>
+                <div class="demo-stat">
+                  <div class="s-icon" style="color:var(--blue);"><i class="fa-solid fa-bolt"></i></div>
+                  <div class="s-val">256k</div>
+                  <div class="s-lbl">Context tokens</div>
+                </div>
+                <div class="demo-stat">
+                  <div class="s-icon" style="color:var(--teal);"><i class="fa-solid fa-check-circle"></i></div>
+                  <div class="s-val">99.9%</div>
+                  <div class="s-lbl">Uptime SLA</div>
+                </div>
+                <div class="demo-stat">
+                  <div class="s-icon" style="color:var(--orange);"><i class="fa-solid fa-gauge-high"></i></div>
+                  <div class="s-val">~80ms</div>
+                  <div class="s-lbl">TTFT médio</div>
+                </div>
+              </div>
+            </div>
+            <div class="ds-code">
+              <span class="prop">.stat-card</span> { <span class="prop">flex</span>: <span class="num">1</span>; <span class="prop">min-width</span>: <span class="num">90px</span>; <span class="prop">background</span>: <span class="str">var(--bg-panel)</span>; <span class="prop">border</span>: <span class="num">1.5px</span> solid <span class="str">var(--border-solid)</span>; <span class="prop">border-radius</span>: <span class="num">10px</span>; <span class="prop">padding</span>: <span class="num">12px 14px</span>; }<br/>
+              <span class="prop">.stat-value</span> { <span class="prop">font-size</span>: <span class="num">20px</span>; <span class="prop">font-weight</span>: <span class="num">720</span>; <span class="prop">font-family</span>: <span class="str">'JetBrains Mono'</span>; }<br/>
+              <span class="prop">.stat-icon</span>  { <span class="prop">color</span>: <span class="str">var(--accent)</span>; } <span class="cmt">/* override por instância */</span>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             CONCEPT GRID
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="concept">
+          <div class="ds-section-header">
+            <h2>Concept Grid</h2>
+            <span class="ds-badge">molecule</span>
+          </div>
+
+          <div class="ds-preview">
+            <div class="ds-preview-body">
+              <div class="demo-concept-grid">
+                <div class="demo-concept">
+                  <div class="dc-icon"><i class="fa-solid fa-brain"></i></div>
+                  <h4>Transformer</h4>
+                  <p>Arquitetura base de attention que relaciona tokens entre si.</p>
+                </div>
+                <div class="demo-concept" data-c="blue">
+                  <div class="dc-icon"><i class="fa-solid fa-memory"></i></div>
+                  <h4>Context Window</h4>
+                  <p>Janela de tokens visíveis ao modelo em cada inferência.</p>
+                </div>
+                <div class="demo-concept" data-c="teal">
+                  <div class="dc-icon"><i class="fa-solid fa-wrench"></i></div>
+                  <h4>Tool Use</h4>
+                  <p>Capacidade de invocar funções externas para ampliar o alcance.</p>
+                </div>
+              </div>
+            </div>
+            <div class="ds-code">
+              <span class="prop">.concept-card</span> { <span class="prop">border</span>: <span class="num">1.5px</span> solid <span class="str">var(--card-color, var(--purple))</span>; <span class="prop">border-radius</span>: <span class="num">12px</span>; <span class="prop">padding</span>: <span class="num">20px</span>; }<br/>
+              <span class="cmt">/* Cor por instância: style="--card-color: var(--blue)" */</span>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             STEP LIST
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="steplist">
+          <div class="ds-section-header">
+            <h2>Step List</h2>
+            <span class="ds-badge">molecule</span>
+          </div>
+
+          <div class="ds-preview">
+            <div class="ds-preview-body">
+              <div class="demo-step-list">
+                <div class="demo-step">
+                  <div class="demo-step-num">1</div>
+                  <div>
+                    <div class="demo-step-title">Definir o Problema</div>
+                    <div class="demo-step-desc">Identificar dores, stakeholders e critérios de sucesso.</div>
+                  </div>
+                </div>
+                <div class="demo-step">
+                  <div class="demo-step-num" data-c="blue">2</div>
+                  <div>
+                    <div class="demo-step-title">Criar o Spec</div>
+                    <div class="demo-step-desc">Escrever acceptance criteria e edge cases antes do código.</div>
+                  </div>
+                </div>
+                <div class="demo-step">
+                  <div class="demo-step-num" data-c="teal">3</div>
+                  <div>
+                    <div class="demo-step-title">Gerar Tarefas</div>
+                    <div class="demo-step-desc">Decomposição automática em tickets rastreáveis.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ds-code">
+              <span class="prop">.step-num</span> { <span class="prop">background</span>: <span class="str">var(--step-color, var(--purple))</span>; <span class="prop">border-radius</span>: <span class="num">50%</span>; <span class="prop">width/height</span>: <span class="num">28px</span>; }<br/>
+              <span class="prop">.step-item::after</span> { <span class="cmt">/* connector line */</span> <span class="prop">left</span>: <span class="num">14px</span>; <span class="prop">width</span>: <span class="num">1.5px</span>; <span class="prop">background</span>: <span class="str">var(--border-solid)</span>; }
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             ARTIFACT LIST
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="artifacts">
+          <div class="ds-section-header">
+            <h2>Artifact List</h2>
+            <span class="ds-badge">molecule</span>
+          </div>
+
+          <div class="ds-preview">
+            <div class="ds-preview-body">
+              <div class="demo-artifact-list">
+                <div class="demo-artifact">
+                  <div class="demo-artifact-icon"><i class="fa-solid fa-file-code"></i></div>
+                  <span class="demo-artifact-name">spec.md</span>
+                  <span class="demo-artifact-desc">Documento de requisitos</span>
+                </div>
+                <div class="demo-artifact">
+                  <div class="demo-artifact-icon" style="color:var(--blue);"><i class="fa-solid fa-list-check"></i></div>
+                  <span class="demo-artifact-name">tasks.json</span>
+                  <span class="demo-artifact-desc">12 tarefas geradas</span>
+                </div>
+                <div class="demo-artifact">
+                  <div class="demo-artifact-icon" style="color:var(--teal);"><i class="fa-solid fa-flask"></i></div>
+                  <span class="demo-artifact-name">tests.spec.ts</span>
+                  <span class="demo-artifact-desc">Testes de aceitação</span>
+                </div>
+              </div>
+            </div>
+            <div class="ds-code">
+              <span class="prop">.artifact-item</span> { <span class="prop">background</span>: <span class="str">var(--bg-panel)</span>; <span class="prop">border</span>: <span class="num">1px</span> solid <span class="str">var(--border-solid)</span>; <span class="prop">border-radius</span>: <span class="num">8px</span>; <span class="prop">padding</span>: <span class="num">9px 13px</span>; }<br/>
+              <span class="prop">.artifact-desc</span> { <span class="prop">margin-left</span>: <span class="str">auto</span>; <span class="cmt">/* push direita */</span> }
+            </div>
+          </div>
+
+          <div class="ds-subsection" style="margin-top:20px;">
+            <div class="ds-subsection-title">Dark Mode variant</div>
+            <div class="ds-preview">
+              <div class="ds-preview-body dark">
+                <div style="display:flex; flex-direction:column; gap:7px;">
+                  <div class="dm-artifact">
+                    <span style="font-size:15px; color:#7170ff; width:20px; text-align:center;"><i class="fa-solid fa-file-code"></i></span>
+                    <span class="dm-artifact-name">spec.md</span>
+                    <span class="dm-artifact-desc">Documento de requisitos</span>
+                  </div>
+                  <div class="dm-artifact">
+                    <span style="font-size:15px; color:#7170ff; width:20px; text-align:center;"><i class="fa-solid fa-list-check"></i></span>
+                    <span class="dm-artifact-name">tasks.json</span>
+                    <span class="dm-artifact-desc">12 tarefas geradas</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-code">
+                <span class="cmt">/* Dark: */</span> <span class="prop">background</span>: <span class="str">rgba(255,255,255,0.02)</span>; <span class="prop">border</span>: <span class="str">rgba(255,255,255,0.05)</span>;<br/>
+                <span class="prop">--dm-accent</span>: <span class="str">#7170ff</span>; &nbsp; <span class="prop">--dm-brand</span>: <span class="str">#5e6ad2</span>;
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             HORIZONTAL FLOW
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="hflow">
+          <div class="ds-section-header">
+            <h2>Horizontal Flow</h2>
+            <span class="ds-badge">molecule</span>
+          </div>
+
+          <div class="ds-preview">
+            <div class="ds-preview-body">
+              <div class="demo-hflow">
+                <div class="demo-hflow-step">
+                  <div class="demo-hflow-box" style="background:rgba(108,92,231,0.1); border:1.5px solid rgba(108,92,231,0.25); color:var(--purple);">Spec</div>
+                  <div class="demo-hflow-label">definição</div>
+                </div>
+                <div class="demo-hflow-arrow">→</div>
+                <div class="demo-hflow-step">
+                  <div class="demo-hflow-box" style="background:rgba(9,132,227,0.1); border:1.5px solid rgba(9,132,227,0.25); color:var(--blue);">Tasks</div>
+                  <div class="demo-hflow-label">geração</div>
+                </div>
+                <div class="demo-hflow-arrow">→</div>
+                <div class="demo-hflow-step">
+                  <div class="demo-hflow-box" style="background:rgba(0,184,148,0.1); border:1.5px solid rgba(0,184,148,0.25); color:var(--teal);">Code</div>
+                  <div class="demo-hflow-label">implementação</div>
+                </div>
+                <div class="demo-hflow-arrow">→</div>
+                <div class="demo-hflow-step">
+                  <div class="demo-hflow-box" style="background:rgba(253,203,110,0.1); border:1.5px solid rgba(253,203,110,0.35); color:#b58c1e;">Review</div>
+                  <div class="demo-hflow-label">validação</div>
+                </div>
+                <div class="demo-hflow-arrow">→</div>
+                <div class="demo-hflow-step">
+                  <div class="demo-hflow-box" style="background:rgba(225,112,85,0.1); border:1.5px solid rgba(225,112,85,0.25); color:var(--orange);">Ship</div>
+                  <div class="demo-hflow-label">entrega</div>
+                </div>
+              </div>
+            </div>
+            <div class="ds-code">
+              <span class="prop">.hflow-box</span> { <span class="prop">background</span>: <span class="str">var(--step-bg)</span>; <span class="prop">border</span>: <span class="num">1.5px</span> solid <span class="str">var(--step-border)</span>; <span class="prop">color</span>: <span class="str">var(--step-color)</span>; }<br/>
+              <span class="cmt">/* Cor por instância via CSS custom properties no elemento */</span>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             PROMPT BLOCK
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="prompts">
+          <div class="ds-section-header">
+            <h2>Prompt Block</h2>
+            <span class="ds-badge">molecule</span>
+          </div>
+
+          <div class="ds-preview">
+            <div class="ds-preview-body">
+              <div class="demo-prompt">
+                <div class="demo-prompt-bar">
+                  <div class="demo-ptl" style="background:#ff5f57;"></div>
+                  <div class="demo-ptl" style="background:#febc2e;"></div>
+                  <div class="demo-ptl" style="background:#28c840;"></div>
+                  <div class="demo-prompt-title">system_prompt.txt</div>
+                </div>
+                <div class="demo-prompt-body">
+                  <span class="p-role">role</span><span class="p-val">: "system"</span><br/>
+                  <span class="p-role">content</span><span class="p-val">: |</span><br/>
+                  <span class="p-val">&nbsp;&nbsp;You are a </span><span class="p-hl">senior software engineer</span><span class="p-val">.</span><br/>
+                  <span class="p-comment">&nbsp;&nbsp;# Responda sempre em PT-BR</span>
+                </div>
+              </div>
+            </div>
+            <div class="ds-code">
+              <span class="cmt">/* Traffic lights */</span><br/>
+              <span class="prop">.ptl-red</span>   { <span class="prop">background</span>: <span class="str">#ff5f57</span>; }<br/>
+              <span class="prop">.ptl-yellow</span> { <span class="prop">background</span>: <span class="str">#febc2e</span>; }<br/>
+              <span class="prop">.ptl-green</span>  { <span class="prop">background</span>: <span class="str">#28c840</span>; }<br/>
+              <span class="cmt">/* Syntax colors */</span><br/>
+              <span class="prop">.p-role</span>    { <span class="prop">color</span>: <span class="str">var(--purple)</span>; <span class="prop">font-weight</span>: <span class="num">600</span>; }<br/>
+              <span class="prop">.p-hl</span>      { <span class="prop">color</span>: <span class="str">var(--blue)</span>; }<br/>
+              <span class="prop">.p-comment</span> { <span class="prop">color</span>: <span class="str">var(--text-subtle)</span>; <span class="prop">font-style</span>: italic; }
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             TOASTS
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="toasts">
+          <div class="ds-section-header">
+            <h2>Toasts / Callouts</h2>
+            <span class="ds-badge">atom</span>
+          </div>
+
+          <div class="ds-preview">
+            <div class="ds-preview-body">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="demo-toast success"><i class="fa-solid fa-circle-check"></i> Spec gerado com sucesso — 12 tarefas criadas.</div>
+                <div class="demo-toast info"><i class="fa-solid fa-circle-info"></i> Contexto carregado: 18.4k tokens utilizados.</div>
+                <div class="demo-toast warn"><i class="fa-solid fa-triangle-exclamation"></i> Limite de contexto em 89% — considere comprimir.</div>
+              </div>
+            </div>
+            <div class="ds-code">
+              <span class="prop">.toast.success</span> { <span class="prop">background</span>: <span class="str">rgba(0,184,148,0.08)</span>; <span class="prop">border-color</span>: <span class="str">rgba(0,184,148,0.25)</span>; <span class="prop">color</span>: <span class="str">var(--teal)</span>; }<br/>
+              <span class="prop">.toast.info</span>    { <span class="prop">background</span>: <span class="str">rgba(9,132,227,0.08)</span>;  <span class="prop">border-color</span>: <span class="str">rgba(9,132,227,0.25)</span>;  <span class="prop">color</span>: <span class="str">var(--blue)</span>; }<br/>
+              <span class="prop">.toast.warn</span>    { <span class="prop">background</span>: <span class="str">rgba(253,203,110,0.1)</span>; <span class="prop">border-color</span>: <span class="str">rgba(253,203,110,0.35)</span>; <span class="prop">color</span>: <span class="str">#b58c1e</span>; }
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             NAVIGATION
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="nav">
+          <div class="ds-section-header">
+            <h2>Navigation</h2>
+            <span class="ds-badge">chrome</span>
+          </div>
+
+          <div class="ds-preview">
+            <div class="ds-preview-body">
+              <div style="display:flex; gap:40px; align-items:center;">
+
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#6b7280; margin-bottom:4px;">Progress Dots</div>
+                  <div class="demo-progress">
+                    <div class="demo-pdot"></div>
+                    <div class="demo-pdot active"></div>
+                    <div class="demo-pdot"></div>
+                    <div class="demo-pdot"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#6b7280; margin-bottom:10px;">Nav Buttons</div>
+                  <div class="gap-row">
+                    <div class="demo-navbtn"><i class="fa-solid fa-chevron-up"></i></div>
+                    <div class="demo-navbtn"><i class="fa-solid fa-chevron-down"></i></div>
+                  </div>
+                  <div style="font-size:11.5px; color:#6b7280; margin-top:8px; font-family:'JetBrains Mono',monospace;">position: fixed; bottom: 28px; left: 50%</div>
+                </div>
+
+                <div>
+                  <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#6b7280; margin-bottom:10px;">Counter</div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:10px; color:#9ca3af; line-height:1.5;">02<br/>──<br/>08</div>
+                </div>
+
+              </div>
+            </div>
+            <div class="ds-code">
+              <span class="prop">.progress-dot.active</span> { <span class="prop">background</span>: <span class="str">var(--purple)</span>; <span class="prop">transform</span>: <span class="str">scale(1.5)</span>; <span class="prop">box-shadow</span>: <span class="num">0 0 8px</span> <span class="str">rgba(108,92,231,0.45)</span>; }<br/>
+              <span class="prop">.nav-btn</span>            { <span class="prop">width/height</span>: <span class="num">34px</span>; <span class="prop">border-radius</span>: <span class="num">50%</span>; <span class="prop">border</span>: <span class="num">1px</span> solid <span class="str">var(--border-std)</span>; }<br/>
+              <span class="cmt">/* Keyboard: ArrowDown / ArrowUp / Space / PageDown / PageUp */</span>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             DECORATIVOS
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="deco">
+          <div class="ds-section-header">
+            <h2>Elementos Decorativos</h2>
+            <span class="ds-badge">visual</span>
+          </div>
+
+          <div class="ds-subsection">
+            <div class="ds-subsection-title">Formas — .sdeco (slides) / .deco (index)</div>
+            <div class="ds-preview">
+              <div class="ds-preview-body tiled">
+                <div class="deco-demo-row">
+                  <div style="font-size:28px; font-weight:800; color:var(--blue); line-height:1;">×</div>
+                  <div style="font-size:22px; font-weight:800; color:var(--purple); line-height:1;">×</div>
+                  <div style="font-size:24px; font-weight:800; color:var(--orange); line-height:1;">×</div>
+                  <div style="width:14px; height:14px; border-radius:50%; background:var(--yellow);"></div>
+                  <div style="width:10px; height:10px; border-radius:50%; background:var(--coral);"></div>
+                  <div style="width:12px; height:12px; border-radius:50%; background:var(--purple-light);"></div>
+                  <div style="width:0; height:0; border-left:11px solid transparent; border-right:11px solid transparent; border-bottom:20px solid var(--teal); opacity:0.75;"></div>
+                  <div style="width:0; height:0; border-left:10px solid transparent; border-right:10px solid transparent; border-bottom:18px solid var(--orange); opacity:0.75;"></div>
+                  <svg width="48" height="24" viewBox="0 0 48 24" fill="none"><path d="M0 12 C8 4, 16 4, 24 12 S40 20, 48 12" stroke="#6c5ce7" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+                  <svg width="48" height="24" viewBox="0 0 48 24" fill="none"><path d="M0 12 C8 4, 16 4, 24 12 S40 20, 48 12" stroke="#00b894" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+              <div class="ds-code">
+                <span class="cmt">/* Posicionamento: position:absolute; pointer-events:none; z-index:0 */</span><br/>
+                <span class="cmt">/* × (X shapes): font-weight:800; opacity:0.85                      */</span><br/>
+                <span class="cmt">/* dots: border-radius:50%                                           */</span><br/>
+                <span class="cmt">/* triangles: CSS border trick                                       */</span><br/>
+                <span class="cmt">/* waves: SVG inline; opacity:0.55                                   */</span><br/>
+                <span class="cmt">/* blobs: border-radius:50%; filter:blur(40px); opacity:0.18        */</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-subsection">
+            <div class="ds-subsection-title">Blobs de fundo</div>
+            <div class="ds-preview">
+              <div class="ds-preview-body tiled" style="height:120px; position:relative; overflow:hidden;">
+                <div style="position:absolute; bottom:-30px; left:-30px; width:200px; height:160px; border-radius:50%; filter:blur(40px); opacity:0.18; background:var(--red);"></div>
+                <div style="position:absolute; bottom:-20px; right:-20px; width:180px; height:140px; border-radius:50%; filter:blur(40px); opacity:0.18; background:var(--teal);"></div>
+                <div style="position:absolute; top:-40px; right:10%; width:220px; height:180px; border-radius:50%; filter:blur(40px); opacity:0.1; background:var(--purple);"></div>
+              </div>
+              <div class="ds-code">
+                <span class="prop">.deco-blob</span> { <span class="prop">border-radius</span>: <span class="num">50%</span>; <span class="prop">filter</span>: <span class="str">blur(40px)</span>; <span class="prop">opacity</span>: <span class="num">0.18</span>; }<br/>
+                <span class="cmt">/* blob-1: bottom-left, red · blob-2: bottom-right, teal · blob-3: top, purple 0.10 */</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             SLIDE BACKGROUNDS
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="backgrounds">
+          <div class="ds-section-header">
+            <h2>Slide Backgrounds</h2>
+            <span class="ds-badge">theme</span>
+          </div>
+
+          <div class="slide-bg-row">
+            <div class="slide-bg-card" style="background:#ffffff; border:1px solid #e2e5ea;">
+              <span style="color:#374151;">.slide-white</span>
+            </div>
+            <div class="slide-bg-card" style="background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(108,92,231,0.07) 0%, transparent 65%), #ffffff;">
+              <span style="color:#374151;">.slide-hero</span>
+            </div>
+            <div class="slide-bg-card" style="background: radial-gradient(ellipse 80% 60% at 30% 50%, rgba(9,132,227,0.05) 0%, transparent 60%), #ffffff;">
+              <span style="color:#374151;">.slide-tinted</span>
+            </div>
+            <div class="slide-bg-card" style="background:#08090a;">
+              <span style="color:#d0d6e0;">.slide-dark</span>
+            </div>
+          </div>
+
+          <div class="ds-code" style="border-radius:0 0 12px 12px; border:1px solid var(--pg-bord); margin-top:0;">
+            <span class="prop">.slide-white</span>  { <span class="prop">background</span>: <span class="str">var(--bg)</span>; }<br/>
+            <span class="prop">.slide-hero</span>   { <span class="prop">background</span>: radial-gradient(ellipse <span class="num">70% 50%</span> at <span class="num">50% 0%</span>, <span class="str">rgba(108,92,231,0.07)</span> 0%, transparent <span class="num">65%</span>), <span class="str">var(--bg)</span>; }<br/>
+            <span class="prop">.slide-tinted</span> { <span class="prop">background</span>: radial-gradient(ellipse <span class="num">80% 60%</span> at <span class="num">30% 50%</span>, <span class="str">rgba(9,132,227,0.05)</span> 0%, transparent <span class="num">60%</span>), <span class="str">var(--bg)</span>; }
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             LAYOUT
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="layout">
+          <div class="ds-section-header">
+            <h2>Layout</h2>
+            <span class="ds-badge">grid</span>
+          </div>
+
+          <div class="ds-subsection">
+            <div class="ds-subsection-title">Slide padding e widths</div>
+            <div class="ds-preview">
+              <div class="ds-preview-body">
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+                  <div style="background:rgba(108,92,231,0.06); border:1.5px dashed rgba(108,92,231,0.3); border-radius:10px; padding:14px; text-align:center;">
+                    <div style="font-size:13px; font-weight:700; color:var(--purple); font-family:'JetBrains Mono',monospace;">.slide-inner</div>
+                    <div style="font-size:11px; color:#6b7280; margin-top:4px;">max-width: 880px</div>
+                  </div>
+                  <div style="background:rgba(9,132,227,0.06); border:1.5px dashed rgba(9,132,227,0.3); border-radius:10px; padding:14px; text-align:center;">
+                    <div style="font-size:13px; font-weight:700; color:var(--blue); font-family:'JetBrains Mono',monospace;">.slide-inner.wide</div>
+                    <div style="font-size:11px; color:#6b7280; margin-top:4px;">max-width: 1080px</div>
+                  </div>
+                  <div style="background:rgba(0,184,148,0.06); border:1.5px dashed rgba(0,184,148,0.3); border-radius:10px; padding:14px; text-align:center;">
+                    <div style="font-size:13px; font-weight:700; color:var(--teal); font-family:'JetBrains Mono',monospace;">.slide-inner.narrow</div>
+                    <div style="font-size:11px; color:#6b7280; margin-top:4px;">max-width: 720px</div>
+                  </div>
+                </div>
+                <div style="margin-top:12px; padding:10px 14px; background:#f8f9fa; border:1px solid #e5e7eb; border-radius:8px; font-family:'JetBrains Mono',monospace; font-size:12px; color:#374151;">
+                  slide padding: 56px 80px 64px &nbsp;·&nbsp; position: relative; z-index: 1
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ds-subsection">
+            <div class="ds-subsection-title">Two-column variants</div>
+            <div class="ds-preview">
+              <div class="ds-preview-body">
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <div style="background:rgba(108,92,231,0.06); border:1px dashed rgba(108,92,231,0.25); border-radius:8px; padding:10px 14px; font-size:12px; font-family:'JetBrains Mono',monospace; color:var(--purple);">1fr</div>
+                    <div style="background:rgba(108,92,231,0.06); border:1px dashed rgba(108,92,231,0.25); border-radius:8px; padding:10px 14px; font-size:12px; font-family:'JetBrains Mono',monospace; color:var(--purple);">1fr</div>
+                  </div>
+                  <div style="font-size:11px; color:#6b7280; font-family:'JetBrains Mono',monospace;">.two-col → 1fr 1fr · gap: 40px</div>
+
+                  <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:8px; margin-top:4px;">
+                    <div style="background:rgba(9,132,227,0.06); border:1px dashed rgba(9,132,227,0.25); border-radius:8px; padding:10px 14px; font-size:12px; font-family:'JetBrains Mono',monospace; color:var(--blue);">1fr</div>
+                    <div style="background:rgba(9,132,227,0.06); border:1px dashed rgba(9,132,227,0.25); border-radius:8px; padding:10px 14px; font-size:12px; font-family:'JetBrains Mono',monospace; color:var(--blue);">1.3fr</div>
+                  </div>
+                  <div style="font-size:11px; color:#6b7280; font-family:'JetBrains Mono',monospace;">.two-col.left-heavy → 1fr 1.3fr</div>
+
+                  <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:8px; margin-top:4px;">
+                    <div style="background:rgba(0,184,148,0.06); border:1px dashed rgba(0,184,148,0.25); border-radius:8px; padding:10px 14px; font-size:12px; font-family:'JetBrains Mono',monospace; color:var(--teal);">1.3fr</div>
+                    <div style="background:rgba(0,184,148,0.06); border:1px dashed rgba(0,184,148,0.25); border-radius:8px; padding:10px 14px; font-size:12px; font-family:'JetBrains Mono',monospace; color:var(--teal);">1fr</div>
+                  </div>
+                  <div style="font-size:11px; color:#6b7280; font-family:'JetBrains Mono',monospace;">.two-col.right-heavy → 1.3fr 1fr</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ════════════════════════════════════════════════════════════
+             TEMPLATES
+        ════════════════════════════════════════════════════════════ -->
+        <section class="ds-section" id="templates">
+          <div class="ds-section-header">
+            <h2>Templates de Apresentação</h2>
+            <span class="ds-badge">starter</span>
+          </div>
+
+          <div class="tmpl-grid">
+
+            <div class="tmpl-card">
+              <div class="tmpl-header" style="background:linear-gradient(135deg,rgba(108,92,231,0.05) 0%,#fff 100%); border-bottom:1px solid #e2e5ea;">
+                <div>
+                  <div class="tmpl-name" style="color:#111827;">White Mode</div>
+                  <div style="font-size:11px; color:#6b7280; margin-top:2px;">Fundo branco · accent purple/blue</div>
+                </div>
+                <span class="tmpl-badge" style="background:rgba(108,92,231,0.1); color:#6c5ce7;">harness-engineer</span>
+              </div>
+              <div class="tmpl-preview" style="background:linear-gradient(135deg,rgba(108,92,231,0.04) 0%,#ffffff 60%);">
+                <span style="color:#6c5ce7;">Aa</span>
+              </div>
+              <div class="tmpl-footer">
+                Inter · JetBrains Mono · Font Awesome 6.6<br/>
+                --accent: #6c5ce7 · --bg: #ffffff
+              </div>
+            </div>
+
+            <div class="tmpl-card">
+              <div class="tmpl-header" style="background:linear-gradient(135deg,#0f1011 0%,#1a1b1d 100%); border-bottom:1px solid #23252a;">
+                <div>
+                  <div class="tmpl-name" style="color:#f7f8f8;">Dark Mode</div>
+                  <div style="font-size:11px; color:#8a8f98; margin-top:2px;">Fundo escuro · accent indigo</div>
+                </div>
+                <span class="tmpl-badge" style="background:rgba(113,112,255,0.12); color:#7170ff;">speckit</span>
+              </div>
+              <div class="tmpl-preview" style="background:linear-gradient(135deg,#08090a,#191a1b);">
+                <span style="color:#7170ff;">Aa</span>
+              </div>
+              <div class="tmpl-footer" style="background:#191a1b; color:#8a8f98; border-color:#23252a;">
+                Inter · JetBrains Mono · Font Awesome 6.6<br/>
+                --accent: #7170ff · --bg: #08090a
+              </div>
+            </div>
+
+          </div>
+
+          <div style="margin-top:20px; background:var(--pg-surf); border:1px solid var(--pg-bord); border-radius:12px; padding:20px 24px;">
+            <div style="font-size:13px; font-weight:700; color:var(--pg-text); margin-bottom:10px;">Checklist para nova apresentação</div>
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--pg-muted);">
+                <i class="fa-regular fa-circle-check" style="color:var(--teal);"></i>
+                Importar Inter + JetBrains Mono via Google Fonts
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--pg-muted);">
+                <i class="fa-regular fa-circle-check" style="color:var(--teal);"></i>
+                Importar Font Awesome 6.6 via CDN (cdnjs, defer)
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--pg-muted);">
+                <i class="fa-regular fa-circle-check" style="color:var(--teal);"></i>
+                Definir :root com tokens de cor do modo escolhido
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--pg-muted);">
+                <i class="fa-regular fa-circle-check" style="color:var(--teal);"></i>
+                Copiar bloco de infraestrutura: .slides-wrap, .slide, .stagger, @keyframes staggerIn
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--pg-muted);">
+                <i class="fa-regular fa-circle-check" style="color:var(--teal);"></i>
+                Copiar bloco de navegação: .progress-bar, .nav-arrows + JS controller
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--pg-muted);">
+                <i class="fa-regular fa-circle-check" style="color:var(--teal);"></i>
+                Adicionar elementos decorativos (.sdeco-x, .sdeco-dot, .sdeco-tri)
+              </div>
+              <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--pg-muted);">
+                <i class="fa-regular fa-circle-check" style="color:var(--teal);"></i>
+                Registrar no index.html com card colorido
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <script>
+      function replayStagger() {
+        const demo = document.getElementById('anim-demo');
+        const items = demo.querySelectorAll('.anim-item');
+        items.forEach(el => {
+          el.style.animation = 'none';
+          el.offsetHeight; // reflow
+          el.style.animation = '';
+        });
+      }
+
+      // Highlight active nav link on scroll
+      const sections = document.querySelectorAll('.ds-section');
+      const navLinks = document.querySelectorAll('.ds-nav a');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            const id = e.target.getAttribute('id');
+            const link = document.querySelector(`.ds-nav a[href="#${id}"]`);
+            if (link) link.classList.add('active');
+          }
+        });
+      }, { threshold: 0.35 });
+      sections.forEach(s => observer.observe(s));
+    </script>
+  </body>
+</html>
